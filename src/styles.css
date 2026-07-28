@@ -1,1 +1,619 @@
-:root{font-family:Inter,"Noto Sans KR",Arial,sans-serif;color:#201e1c;background:#fbf8f2}*{box-sizing:border-box}body{margin:0}.site-header{background:#16150f;color:#fff}.header-inner,.page,footer{max-width:1532px;margin:auto;padding-left:48px;padding-right:48px}.header-inner{height:142px;display:flex;flex-wrap:wrap;align-content:center;gap:16px}.wordmark{font-size:18px;min-width:240px}.wordmark span,footer span{font-weight:900}.header-inner nav{display:flex;gap:8px;order:3;width:100%}.header-inner nav a{display:flex;gap:7px;align-items:center;padding:8px 12px;border-radius:10px;color:#d2cfc5;font-size:14px;font-weight:700}.header-inner nav svg{width:17px}.header-inner nav .active{background:rgba(255,79,0,.18);color:#fff}.account{margin-left:auto;display:flex;align-items:center;gap:14px}.account button,.outline,.preview button,.info-panel button,.sidebar button{font:inherit;cursor:pointer}.account button{border:0;background:transparent;color:white}.pro{background:#241b3a!important;color:#c4b5fd!important;border-radius:999px!important;padding:7px 12px}.avatar{border:2px solid white!important;background:#f6c75a!important;width:38px;height:38px;border-radius:50%}.page{padding-top:32px;padding-bottom:28px}.title-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.title-row h1{font-size:45px;margin:0;display:flex;gap:14px;align-items:center;letter-spacing:-1px}.title-row h1 svg{width:48px;height:48px}.title-row p{color:#5c574e;font-size:13px;margin:5px 0}.outline{border:1px solid #e2dacb;border-radius:8px;background:#fff;padding:10px 14px;display:flex;gap:7px;align-items:center}.outline svg{width:16px}.player-card{background:white;border:1px solid #e2dacb;border-radius:14px;overflow:hidden}.mode-bar{height:37px;border-bottom:1px solid #ece6dc;display:flex;align-items:center;gap:8px;padding:0 14px;color:#5c574e;font-size:12px}.mode-switch{display:flex;padding:3px;background:#ece6dc;border-radius:999px;gap:3px}.mode-switch button{border:0;background:transparent;padding:5px 14px;border-radius:999px;color:#5c574e;font-weight:700}.mode-switch .selected{background:#ff4f00;color:#fff}.player-grid{display:grid;grid-template-columns:244px minmax(0,1fr) 300px;min-height:560px}.sidebar{border-right:1px solid #ece6dc;padding:16px 14px}.search{display:flex;align-items:center;gap:8px;border:1px solid #ece6dc;border-radius:8px;background:#fbf8f2;padding:8px 10px}.search svg{width:16px;color:#746d65}.search input{border:0;background:transparent;min-width:0;width:100%;outline:0;font-size:12px}.search-button{width:100%;margin-top:8px;border:0;border-radius:8px;background:#ff4f00;color:#fff;padding:9px}.sample{margin-top:8px;border:1px solid #e2dacb;border-radius:8px;background:#fff;color:#5c574e;padding:7px 10px;font-size:12px;display:flex;gap:5px}.sample svg{width:14px}.guide{margin-top:26px;font-size:12px;line-height:1.45}.guide ol{padding-left:18px;color:#5c574e}.guide li{margin:8px 0}.results{padding:0;list-style:none}.results button{width:100%;text-align:left;border:0;background:#fff0ea;padding:8px}.preview{min-width:0;background:#f4f0e9;padding:16px;display:flex;flex-direction:column}.preview-head{display:flex;justify-content:space-between;color:#fff;font-size:13px;padding:0 8px 10px;background:#24211e;border-radius:10px 10px 0 0}.status-dot{color:#ff4f00;font-weight:700}.dot-canvas{background:#24211e;overflow:hidden;flex:1;min-height:330px;display:grid;place-items:center}.dot-grid{width:80%;aspect-ratio:3/2;display:grid;grid-template-columns:repeat(60,1fr);grid-template-rows:repeat(40,1fr);gap:3px;transform:scale(var(--zoom));transition:transform .2s}.dot-grid i{width:2px;height:2px;background:#5a5048;border-radius:50%;place-self:center}.dot-grid .raised{background:#ff5a00;width:5px;height:5px;box-shadow:0 0 8px #ff5a00}.preview-actions{display:flex;align-items:center;justify-content:space-between;margin-top:-34px;position:relative;padding:0 8px 8px}.preview-actions>div:first-child{margin-left:auto;display:grid;gap:8px}.preview-actions>div:first-child button{width:30px;height:30px;border:0;border-radius:8px;background:white;color:#4d4740}.preview-actions svg{width:15px}.control-bar,.zoom{display:flex;align-items:center;gap:4px;background:#fff;border-radius:12px;padding:5px;box-shadow:0 3px 10px #0002;font-size:11px}.control-bar button,.zoom button{border:0;background:transparent;padding:6px 8px;border-radius:999px}.control-bar button:last-child{background:#24211e;color:white}.zoom output{min-width:36px;text-align:center}.info-panel{padding:12px;border-left:1px solid #ece6dc}.tabs{display:grid;grid-template-columns:1fr 1fr;background:#f5f1ea;border-radius:999px;padding:3px}.tabs button{border:0;background:transparent;padding:7px;border-radius:999px;font-size:12px}.tabs .active{background:#24211e;color:#fff}.steps,.audio,.dotpad{border:1px solid #ece6dc;border-radius:12px;padding:12px;margin-top:10px}.info-panel small{color:#746d65;font-size:11px}.step{display:flex;gap:8px;align-items:center;width:100%;border:0;background:transparent;padding:10px 4px;text-align:left;font-size:12px}.step b{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#f3eee6;color:#746d65}.step.active{border:1px solid #ff5a00;border-radius:8px;padding:8px}.step.active b{background:#ff4f00;color:#fff}.audio p{font-size:12px;color:#5c574e}.audio button{width:100%;border:1px solid #e2dacb;background:#fff;border-radius:7px;padding:8px;margin-top:6px;font-size:12px}.audio svg{width:13px;vertical-align:middle;margin-right:4px}.braille{margin-top:8px;min-height:42px;background:#f6f1e9;border-radius:8px;padding:10px;display:grid;grid-template-columns:repeat(20,5px);gap:3px}.braille i{width:5px;height:5px;border-radius:50%;background:#d8d0c4}.braille .on{background:#27231f}footer{border-top:1px solid #ece6dc;padding-top:30px;padding-bottom:20px;font-size:13px}.footer-links{display:grid;grid-template-columns:repeat(6,1fr);gap:26px;margin:26px 0 38px}.footer-links section{display:flex;flex-direction:column;gap:10px}.footer-links b{font-size:13px}.footer-links a{font-size:13px;color:#5c574e}.legal{padding-top:22px;border-top:1px solid #ece6dc;color:#746d65;display:flex;justify-content:space-between;font-size:12px}@media(max-width:1100px){.player-grid{grid-template-columns:220px minmax(0,1fr)}.info-panel{grid-column:1/-1;border-left:0;border-top:1px solid #ece6dc;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.tabs{grid-column:1/-1}.steps,.audio,.dotpad{margin:0}}@media(max-width:760px){.header-inner,.page,footer{padding-left:20px;padding-right:20px}.header-inner{height:auto;padding-top:18px;padding-bottom:18px}.header-inner nav{overflow:auto;order:initial}.account{display:none}.title-row h1{font-size:32px}.outline{font-size:0}.player-grid{display:block}.sidebar{border-right:0;border-bottom:1px solid #ece6dc}.preview{min-height:480px}.info-panel{display:block}.tabs{margin-bottom:10px}.steps,.audio,.dotpad{margin-top:10px}.footer-links{grid-template-columns:repeat(2,1fr)}.legal{display:block}.legal span{display:block;margin-top:10px}}
+/* =========================================================
+   Tactile Lessons — styles
+   섹션별로 정리했습니다. 원본은 전체가 한 줄(minified)로
+   압축되어 있어 특정 규칙을 찾거나 고치기 어려웠습니다.
+   ========================================================= */
+
+/* --- 기본/리셋 --- */
+:root {
+  font-family: Inter, 'Noto Sans KR', Arial, sans-serif;
+  color: #201e1c;
+  background: #fbf8f2;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+.header-inner,
+.page,
+footer {
+  max-width: 1532px;
+  margin: auto;
+  padding-left: 48px;
+  padding-right: 48px;
+}
+
+/* --- 헤더 ---
+   원본은 height:142px 고정값 + flex-wrap 조합이었다.
+   내비게이션이 줄바꿈되는 폭(대략 760~1100px 구간)에서 내용이
+   고정 높이를 넘겨 잘리거나 겹칠 수 있어 min-height로 변경했다. */
+.site-header {
+  background: #16150f;
+  color: #fff;
+}
+.header-inner {
+  min-height: 142px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 16px;
+}
+.wordmark {
+  font-size: 18px;
+  min-width: 240px;
+}
+.wordmark span,
+footer span {
+  font-weight: 900;
+}
+.header-inner nav {
+  display: flex;
+  gap: 8px;
+  order: 3;
+  width: 100%;
+}
+.header-inner nav a {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: #d2cfc5;
+  font-size: 14px;
+  font-weight: 700;
+}
+.header-inner nav svg {
+  width: 17px;
+}
+.header-inner nav .active {
+  background: rgba(255, 79, 0, 0.18);
+  color: #fff;
+}
+.account {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.account button,
+.outline,
+.preview button,
+.info-panel button,
+.sidebar button {
+  font: inherit;
+  cursor: pointer;
+}
+.account button {
+  border: 0;
+  background: transparent;
+  color: white;
+}
+.account button svg {
+  width: 18px;
+}
+.pro {
+  background: #241b3a !important;
+  color: #c4b5fd !important;
+  border-radius: 999px !important;
+  padding: 7px 12px;
+}
+.avatar {
+  border: 2px solid white !important;
+  background: #f6c75a !important;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.avatar svg {
+  width: 18px;
+}
+
+/* --- 페이지 인트로 --- */
+.page {
+  padding-top: 32px;
+  padding-bottom: 28px;
+}
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.title-row h1 {
+  font-size: 45px;
+  margin: 0;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  letter-spacing: -1px;
+}
+.title-row h1 svg {
+  width: 48px;
+  height: 48px;
+}
+.title-row p {
+  color: #5c574e;
+  font-size: 13px;
+  margin: 5px 0;
+}
+.outline {
+  border: 1px solid #e2dacb;
+  border-radius: 8px;
+  background: #fff;
+  padding: 10px 14px;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.outline svg {
+  width: 16px;
+}
+
+/* --- 플레이어 카드 셸 --- */
+.player-card {
+  background: white;
+  border: 1px solid #e2dacb;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.mode-bar {
+  height: 37px;
+  border-bottom: 1px solid #ece6dc;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  color: #5c574e;
+  font-size: 12px;
+}
+.mode-switch {
+  display: flex;
+  padding: 3px;
+  background: #ece6dc;
+  border-radius: 999px;
+  gap: 3px;
+}
+.mode-switch button {
+  border: 0;
+  background: transparent;
+  padding: 5px 14px;
+  border-radius: 999px;
+  color: #5c574e;
+  font-weight: 700;
+  cursor: pointer;
+  font: inherit;
+}
+.mode-switch .selected {
+  background: #ff4f00;
+  color: #fff;
+}
+.player-grid {
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr) 300px;
+  min-height: 560px;
+}
+.curriculum-placeholder {
+  padding: 64px 24px;
+  text-align: center;
+  color: #5c574e;
+  font-size: 13px;
+}
+
+/* --- 사이드바 (검색) --- */
+.sidebar {
+  border-right: 1px solid #ece6dc;
+  padding: 16px 14px;
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #ece6dc;
+  border-radius: 8px;
+  background: #fbf8f2;
+  padding: 8px 10px;
+}
+.search svg {
+  width: 16px;
+  color: #746d65;
+}
+.search input {
+  border: 0;
+  background: transparent;
+  min-width: 0;
+  width: 100%;
+  outline: 0;
+  font-size: 12px;
+}
+.search-button {
+  width: 100%;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: #ff4f00;
+  color: #fff;
+  padding: 9px;
+}
+.sample {
+  margin-top: 8px;
+  border: 1px solid #e2dacb;
+  border-radius: 8px;
+  background: #fff;
+  color: #5c574e;
+  padding: 7px 10px;
+  font-size: 12px;
+  display: flex;
+  gap: 5px;
+}
+.sample svg {
+  width: 14px;
+}
+.guide {
+  margin-top: 26px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.guide ol {
+  padding-left: 18px;
+  color: #5c574e;
+}
+.guide li {
+  margin: 8px 0;
+}
+.results {
+  padding: 0;
+  list-style: none;
+  margin-top: 10px;
+}
+.results button {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: #fff0ea;
+  padding: 8px;
+}
+.results .empty {
+  padding: 8px;
+  color: #746d65;
+  font-size: 12px;
+}
+
+/* --- 미리보기 (촉각 캔버스) ---
+   버그: 원본은 확대/음소거/키보드 버튼 묶음을
+   `.preview-actions{margin-top:-34px}` 로 캔버스 위에 밀어 올리는
+   방식이었다. 버튼 3개가 세로로 쌓인 높이(~106px)가 34px 보정보다
+   커서 캔버스 경계 밖(밝은 배경 위)으로 흘러내리는 현상이 실제
+   사이트에서 확인됐다.
+   수정: `.dot-canvas`를 position:relative + overflow:hidden 기준으로
+   두고, 컨트롤 바 전체를 position:absolute 오버레이로 캔버스 "안쪽"에
+   고정한다. 버튼 묶음의 높이가 얼마든 캔버스 밖으로 빠져나갈 수 없다. */
+.preview {
+  min-width: 0;
+  background: #f4f0e9;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+.preview-head {
+  display: flex;
+  justify-content: space-between;
+  color: #fff;
+  font-size: 13px;
+  padding: 0 8px 10px;
+  background: #24211e;
+  border-radius: 10px 10px 0 0;
+}
+.status-dot {
+  color: #ff4f00;
+  font-weight: 700;
+}
+.dot-canvas {
+  position: relative;
+  background: #24211e;
+  overflow: hidden;
+  flex: 1;
+  min-height: 330px;
+  display: grid;
+  place-items: center;
+}
+.dot-grid {
+  width: 80%;
+  aspect-ratio: 3 / 2;
+  display: grid;
+  grid-template-columns: repeat(60, 1fr);
+  grid-template-rows: repeat(40, 1fr);
+  gap: 3px;
+  transform: scale(var(--zoom));
+  transition: transform 0.2s;
+}
+.dot-grid i {
+  width: 2px;
+  height: 2px;
+  background: #5a5048;
+  border-radius: 50%;
+  place-self: center;
+}
+.dot-grid .raised {
+  background: #ff5a00;
+  width: 5px;
+  height: 5px;
+  box-shadow: 0 0 8px #ff5a00;
+}
+
+.preview-actions {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.preview-actions-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.view-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.view-controls button {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 8px;
+  background: white;
+  color: #4d4740;
+}
+.view-controls svg {
+  width: 15px;
+}
+.control-bar,
+.zoom {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 5px;
+  box-shadow: 0 3px 10px #0002;
+  font-size: 11px;
+}
+.control-bar button,
+.zoom button {
+  border: 0;
+  background: transparent;
+  padding: 6px 8px;
+  border-radius: 999px;
+  font: inherit;
+  cursor: pointer;
+}
+.control-bar button:last-child {
+  background: #24211e;
+  color: white;
+}
+.zoom output {
+  min-width: 36px;
+  text-align: center;
+}
+
+/* --- 정보 패널 (학습 정보 / DotPad) ---
+   버그: 원본은 탭 버튼에 onClick이 없어 두 탭의 콘텐츠가 항상
+   동시에 렌더링됐다. 탭 상태를 연결한 뒤에는 한 번에 한 섹션만
+   보이므로 아래 스타일은 그 전제로 정리했다. */
+.info-panel {
+  padding: 12px;
+  border-left: 1px solid #ece6dc;
+}
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f5f1ea;
+  border-radius: 999px;
+  padding: 3px;
+}
+.tabs button {
+  border: 0;
+  background: transparent;
+  padding: 7px;
+  border-radius: 999px;
+  font-size: 12px;
+  font: inherit;
+  cursor: pointer;
+}
+.tabs .active {
+  background: #24211e;
+  color: #fff;
+}
+.steps,
+.audio,
+.dotpad {
+  border: 1px solid #ece6dc;
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 10px;
+}
+.info-panel small {
+  color: #746d65;
+  font-size: 11px;
+}
+.step {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 10px 4px;
+  text-align: left;
+  font-size: 12px;
+}
+.step b {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #f3eee6;
+  color: #746d65;
+}
+.step.active {
+  border: 1px solid #ff5a00;
+  border-radius: 8px;
+  padding: 8px;
+}
+.step.active b {
+  background: #ff4f00;
+  color: #fff;
+}
+.audio p {
+  font-size: 12px;
+  color: #5c574e;
+}
+.audio button {
+  width: 100%;
+  border: 1px solid #e2dacb;
+  background: #fff;
+  border-radius: 7px;
+  padding: 8px;
+  margin-top: 6px;
+  font-size: 12px;
+}
+.audio svg {
+  width: 13px;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.braille {
+  margin-top: 8px;
+  min-height: 42px;
+  background: #f6f1e9;
+  border-radius: 8px;
+  padding: 10px;
+  display: grid;
+  grid-template-columns: repeat(20, 5px);
+  gap: 3px;
+}
+.braille i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #d8d0c4;
+}
+.braille .on {
+  background: #27231f;
+}
+
+/* --- 푸터 --- */
+footer {
+  border-top: 1px solid #ece6dc;
+  padding-top: 30px;
+  padding-bottom: 20px;
+  font-size: 13px;
+}
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 26px;
+  margin: 26px 0 38px;
+}
+.footer-links section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.footer-links b {
+  font-size: 13px;
+}
+.footer-links a {
+  font-size: 13px;
+  color: #5c574e;
+}
+.legal {
+  padding-top: 22px;
+  border-top: 1px solid #ece6dc;
+  color: #746d65;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+/* --- 반응형 ---
+   1100px 이하: 정보 패널을 전체 폭으로 내리되, 이제는 탭 하나만
+   렌더링되므로(원본의 3열 그리드 가정과 달리) 세로 스택으로 정리.
+   또한 footer-links가 6열 그대로 유지돼 태블릿 폭에서 과밀했던
+   문제를 3열로 완화했다(신규 브레이크포인트). */
+@media (max-width: 1100px) {
+  .player-grid {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+  .info-panel {
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: 1px solid #ece6dc;
+  }
+  .footer-links {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .header-inner,
+  .page,
+  footer {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .header-inner {
+    min-height: 0;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+  .header-inner nav {
+    overflow: auto;
+    order: initial;
+  }
+  .account {
+    display: none;
+  }
+  .title-row h1 {
+    font-size: 32px;
+  }
+  .outline {
+    font-size: 0;
+  }
+  .player-grid {
+    display: block;
+  }
+  .sidebar {
+    border-right: 0;
+    border-bottom: 1px solid #ece6dc;
+  }
+  .preview {
+    min-height: 480px;
+  }
+  .steps,
+  .audio,
+  .dotpad {
+    margin-top: 10px;
+  }
+  .footer-links {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .legal {
+    display: block;
+  }
+  .legal-links {
+    display: block;
+    margin-top: 10px;
+  }
+}
