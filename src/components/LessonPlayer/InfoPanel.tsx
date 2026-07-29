@@ -1,15 +1,19 @@
 import { useEffect, useState } from 'react';
 import { Volume2 } from 'lucide-react';
 import type { LessonPack } from '../../data';
+import type { Stage } from './PlayerCard';
 
 type Props = {
   pack: LessonPack;
   step: number;
   onStepChange: (index: number) => void;
+  stage: Stage;
 };
 
 type Tab = 'info' | 'dotpad';
-type Speaking = 'step' | 'overview' | null;
+// 'step' = 현재 단계 설명 음성, 'overview' = 수업 전체 개요(legend) 음성.
+// 같은 버튼을 다시 누르면 정지, 다른 버튼을 누르면 기존 음성을 취소하고 새로 재생한다.
+type PlayingTarget = 'step' | 'overview' | null;
 
 const speechSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
 
@@ -20,17 +24,18 @@ const speechSupported = typeof window !== 'undefined' && 'speechSynthesis' in wi
 // 눌러도 아무 반응이 없는 죽은 버튼이었다. 외부 TTS API나 새 오디오 자산이 없어서,
 // 브라우저 내장 SpeechSynthesis(추가 의존성 없음)로 연결했다. 지원하지 않는
 // 브라우저에서는 버튼을 숨기지 않고 disabled + 안내 문구로 상태를 명확히 알린다.
-export function InfoPanel({ pack, step, onStepChange }: Props) {
+export function InfoPanel({ pack, step, onStepChange, stage }: Props) {
   const [tab, setTab] = useState<Tab>('info');
-  const [speaking, setSpeaking] = useState<Speaking>(null);
+  const [playingTarget, setPlayingTarget] = useState<PlayingTarget>(null);
   const current = pack.pages[step];
 
-  // 수업/단계가 바뀌면 이전 재생을 멈춘다 — 다른 단계 설명이 겹쳐 들리는 것을 방지.
+  // 수업/단계/화면(stage)이 바뀌면 이전 재생을 멈춘다 — 다른 단계 설명이 겹쳐 들리거나,
+  // 시작 전·완료 화면으로 전환된 뒤에도 이전 단계 음성이 계속 흘러나오는 것을 방지한다.
   useEffect(() => {
     if (!speechSupported) return;
     window.speechSynthesis.cancel();
-    setSpeaking(null);
-  }, [pack.id, step]);
+    setPlayingTarget(null);
+  }, [pack.id, step, stage]);
 
   // 화면을 떠날 때도 재생 중인 음성을 멈춘다.
   useEffect(() => {
@@ -38,16 +43,36 @@ export function InfoPanel({ pack, step, onStepChange }: Props) {
     return () => window.speechSynthesis.cancel();
   }, []);
 
-  const speak = (text: string, which: Exclude<Speaking, null>) => {
+  const speak = (text: string, which: Exclude<PlayingTarget, null>) => {
     if (!speechSupported) return;
+    if (playingTarget === which) {
+      // 재생 중인 버튼을 다시 누르면 정지만 한다.
+      window.speechSynthesis.cancel();
+      setPlayingTarget(null);
+      return;
+    }
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = 'ko-KR';
-    utterance.onend = () => setSpeaking(null);
-    utterance.onerror = () => setSpeaking(null);
-    setSpeaking(which);
+    utterance.onend = () => setPlayingTarget(null);
+    utterance.onerror = () => setPlayingTarget(null);
+    setPlayingTarget(which);
     window.speechSynthesis.speak(utterance);
   };
+
+  if (stage !== 'progress') {
+    return (
+      <aside className="info-panel">
+        <section className="steps info-placeholder">
+          <p>
+            {stage === 'intro'
+              ? '수업을 시작하면 이곳에 단계별 설명과 DotPad 출력이 표시됩니다.'
+              : '수업이 끝났습니다. 다시 시작하면 단계별 설명이 다시 표시됩니다.'}
+          </p>
+        </section>
+      </aside>
+    );
+  }
 
   return (
     <aside className="info-panel">
@@ -68,6 +93,7 @@ export function InfoPanel({ pack, step, onStepChange }: Props) {
               <button
                 key={item.title}
                 className={i === step ? 'step active' : 'step'}
+                aria-current={i === step ? 'step' : undefined}
                 onClick={() => onStepChange(i)}
               >
                 <b>{i + 1}</b>
@@ -78,13 +104,13 @@ export function InfoPanel({ pack, step, onStepChange }: Props) {
           <section className="audio">
             <small>음성 안내</small>
             <p>{current.audio}</p>
-            <button onClick={() => speak(current.audio, 'step')} disabled={!speechSupported} aria-pressed={speaking === 'step'}>
+            <button onClick={() => speak(current.audio, 'step')} disabled={!speechSupported} aria-pressed={playingTarget === 'step'}>
               <Volume2 aria-hidden="true" />
-              {speaking === 'step' ? '설명 재생 중…' : '설명 듣기'}
+              {playingTarget === 'step' ? '설명 정지' : '설명 듣기'}
             </button>
-            <button onClick={() => speak(pack.legend, 'overview')} disabled={!speechSupported} aria-pressed={speaking === 'overview'}>
+            <button onClick={() => speak(pack.legend, 'overview')} disabled={!speechSupported} aria-pressed={playingTarget === 'overview'}>
               <Volume2 aria-hidden="true" />
-              {speaking === 'overview' ? '개요 재생 중…' : '전체 개요 듣기'}
+              {playingTarget === 'overview' ? '개요 정지' : '전체 개요 듣기'}
             </button>
             {!speechSupported && <p className="tts-note">이 브라우저는 음성 재생을 지원하지 않아요.</p>}
           </section>
@@ -97,9 +123,22 @@ export function InfoPanel({ pack, step, onStepChange }: Props) {
           </section>
           <section className="lesson-context">
             <small>수업 목표</small>
-            <p>{pack.objectives[0]}</p>
+            {/* objectives[0]만 보여주던 것을 목록 전체로 수정 — pack.objectives는
+                보통 2개 항목을 담고 있는데 두 번째 항목이 화면에 전혀 노출되지 않고 있었다. */}
+            <ul>
+              {pack.objectives.map((objective) => (
+                <li key={objective}>{objective}</li>
+              ))}
+            </ul>
             <small className="source-label">출처</small>
             <p className="source-text">{pack.source}</p>
+          </section>
+          {/* 확인 질문/지도 포인트: packs.ts 데이터에는 이 항목에 대응하는 필드가 없다.
+              없는 데이터를 임의로 만들어내는 대신, 아직 준비되지 않았다는 사실을 사용자에게
+              정직하게 안내한다(개발자용 문구 "추가 데이터 필요" 대신 사용자용 문구로 표현). */}
+          <section className="check-in">
+            <small>확인 질문</small>
+            <p className="check-in-note">이 수업에는 아직 확인 질문이 제공되지 않습니다.</p>
           </section>
         </>
       ) : (
