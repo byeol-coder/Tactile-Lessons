@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Keyboard, Expand, Minus, Plus, Volume2, VolumeX, X } from 'lucide-react';
+import { Keyboard, Expand, Minus, Plus, Volume2, VolumeX, X, Info, GripVertical } from 'lucide-react';
 import type { LessonPack, LessonPage } from '../../data';
 
 const DOT_COLUMNS = 60;
@@ -66,7 +66,8 @@ export function Preview({ pack, page }: { pack: LessonPack; page: LessonPage }) 
     <section className={expanded ? 'preview expanded' : 'preview'} aria-label={`${pack.title} ${page.title} 촉각 미리보기`}>
       <div className="preview-head">
         <strong>
-          촉각 학습 미리보기 <span aria-label="정보">ⓘ</span>
+          {/* 아이콘 통일: 유니코드 "ⓘ" 대신 lucide Info 아이콘 사용 */}
+          촉각 학습 미리보기 <span role="img" aria-label="정보"><Info aria-hidden="true" /></span>
         </strong>
         <span className="status-dot">● {page.title} · {page.dots}개 핀</span>
       </div>
@@ -81,7 +82,8 @@ export function Preview({ pack, page }: { pack: LessonPack; page: LessonPage }) 
         <div className="preview-actions">
           <div className="preview-actions-left">
             <div className="control-bar">
-              <span aria-hidden="true">⠿</span>
+              {/* 아이콘 통일: 유니코드 점자 패턴 "⠿" 대신 lucide GripVertical(드래그 핸들) 사용 */}
+              <GripVertical aria-hidden="true" />
               <button>끌어서 이동</button>
               <button onClick={() => setZoom(100)}>중앙으로</button>
             </div>
