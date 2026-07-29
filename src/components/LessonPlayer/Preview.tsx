@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Keyboard, Expand, Minus, Plus, Volume2, VolumeX } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Keyboard, Expand, Minus, Plus, Volume2, VolumeX, X } from 'lucide-react';
 import type { LessonPack, LessonPage } from '../../data';
 
 const DOT_COLUMNS = 60;
@@ -38,10 +38,32 @@ function decodeRaisedDots(hex: string) {
 export function Preview({ pack, page }: { pack: LessonPack; page: LessonPage }) {
   const [muted, setMuted] = useState(false);
   const [zoom, setZoom] = useState(100);
+  const [expanded, setExpanded] = useState(false);
+  const [showKeys, setShowKeys] = useState(false);
+  const keysButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const raisedDots = useMemo(() => decodeRaisedDots(page.hex), [page.hex]);
 
+  const closeKeys = () => {
+    setShowKeys(false);
+    keysButtonRef.current?.focus();
+  };
+
+  // 키보드 안내 dialog: 열리면 닫기 버튼으로 포커스 이동, Escape로 닫기,
+  // 닫히면 열었던 버튼으로 포커스를 되돌린다.
+  useEffect(() => {
+    if (!showKeys) return;
+    closeButtonRef.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeKeys();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showKeys]);
+
   return (
-    <section className="preview" aria-label={`${pack.title} ${page.title} 촉각 미리보기`}>
+    <section className={expanded ? 'preview expanded' : 'preview'} aria-label={`${pack.title} ${page.title} 촉각 미리보기`}>
       <div className="preview-head">
         <strong>
           촉각 학습 미리보기 <span aria-label="정보">ⓘ</span>
@@ -59,39 +81,82 @@ export function Preview({ pack, page }: { pack: LessonPack; page: LessonPage }) 
         <div className="preview-actions">
           <div className="preview-actions-left">
             <div className="control-bar">
-              <span>⠿</span>
+              <span aria-hidden="true">⠿</span>
               <button>끌어서 이동</button>
               <button onClick={() => setZoom(100)}>중앙으로</button>
             </div>
             <div className="zoom">
               <button aria-label="축소" onClick={() => setZoom((z) => Math.max(70, z - 10))}>
-                <Minus />
+                <Minus aria-hidden="true" />
               </button>
               <output>{zoom}%</output>
               <button aria-label="확대" onClick={() => setZoom((z) => Math.min(150, z + 10))}>
-                <Plus />
+                <Plus aria-hidden="true" />
               </button>
               <button onClick={() => setZoom(130)}>맞춤</button>
             </div>
           </div>
 
           <div className="view-controls">
-            <button aria-label="키보드 조작">
-              <Keyboard />
+            <button
+              ref={keysButtonRef}
+              aria-label="키보드 조작 안내 열기"
+              aria-haspopup="dialog"
+              onClick={() => setShowKeys(true)}
+            >
+              <span className="control-chip">
+                <Keyboard aria-hidden="true" />
+              </span>
             </button>
-            <button aria-label="미리보기 확대">
-              <Expand />
+            <button
+              aria-pressed={expanded}
+              aria-label={expanded ? '미리보기 원래 크기로' : '미리보기 확대'}
+              onClick={() => setExpanded((e) => !e)}
+            >
+              <span className="control-chip">
+                <Expand aria-hidden="true" />
+              </span>
             </button>
             <button
               aria-pressed={muted}
               aria-label={muted ? '음성 켜기' : '음성 끄기'}
               onClick={() => setMuted((m) => !m)}
             >
-              {muted ? <VolumeX /> : <Volume2 />}
+              <span className="control-chip">
+                {muted ? <VolumeX aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
+              </span>
             </button>
           </div>
         </div>
       </div>
+
+      {showKeys && (
+        <div className="keys-dialog-backdrop" onClick={closeKeys}>
+          <div
+            className="keys-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="keys-dialog-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="keys-dialog-head">
+              <h2 id="keys-dialog-title">이 수업의 조작 안내</h2>
+              <button ref={closeButtonRef} aria-label="닫기" onClick={closeKeys}>
+                <X aria-hidden="true" />
+              </button>
+            </div>
+            <p>닷패드가 연결되어 있을 때 사용할 수 있는 조작입니다.</p>
+            <dl>
+              {pack.keys.map(({ k, d }) => (
+                <div className="keys-row" key={k}>
+                  <dt>{k}</dt>
+                  <dd>{d}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
