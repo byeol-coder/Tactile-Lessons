@@ -1,0 +1,252 @@
+/* =========================================================
+   Tactile Worlds 공용 Header/Footer/Skip link — P6-1
+   -----------------------------------------------------------
+   tactile-world-shared-ui.zip의 header-footer.css / brand-tokens.css를 그대로
+   import하지 않고, 이 프로젝트의 폰트(:root의 Wanted Sans를 그대로 상속받음 —
+   여기서 font-family를 새로 선언하지 않는다)·접근성 강조색(#c43d00)·컨테이너 폭
+   (1532px)·반응형 기준(1100px/760px, src/styles.css와 동일한 값)에 맞춰 전부
+   새로 썼다. 클래스명은 ZIP의 tw- 프리픽스와 실제로 겹치지 않도록 tw-shell-
+   프리픽스를 쓴다.
+
+   주의: <footer> 태그 자체에는 src/styles.css의 기존 전역 규칙
+   (`.header-inner, .page, footer{max-width:1532px;...}`와 `footer{border-top...}`)이
+   엘리먼트 선택자로 이미 걸려 있다. 아래 .tw-shell-footer는 그 값과 동일하게
+   모든 관련 속성(max-width/margin/padding/border-top/font-size)을 다시 명시해
+   기존 규칙에 우연히 의존하지 않고 스스로 완결되게 했다.
+   ========================================================= */
+
+/* --- Header --- */
+.tw-shell-header {
+  /* 기존 SiteHeader와 같은 어두운 배경/흰 텍스트 조합을 그대로 재사용한다
+     (새 색상 판단이 아니라 이미 있던 값). */
+  background: #16150f;
+  color: #fff;
+}
+.tw-shell-header-inner {
+  max-width: 1532px;
+  margin: auto;
+  padding: 0 48px;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  position: relative; /* 모바일 disclosure 패널(.tw-shell-nav-wrap)의 위치 기준 */
+}
+.tw-shell-brand {
+  display: inline-flex;
+  align-items: center;
+  color: #fff;
+}
+.tw-shell-logo {
+  height: 22px;
+  width: auto;
+  display: block;
+}
+.tw-shell-nav-wrap {
+  /* 모바일 기본값: 헤더 아래로 펼쳐지는 비모달 패널. hidden 속성이 있으면(닫힘)
+     브라우저가 기본으로 display:none 처리해 접근성 트리·Tab 순서에서 함께
+     빠진다 — 별도 JS 없이 안전하다. */
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  background: #16150f;
+  border-top: 1px solid #3a362c;
+  padding: 8px 20px 16px;
+}
+.tw-shell-nav {
+  display: flex;
+  flex-direction: column;
+}
+.tw-shell-nav a {
+  color: #d2cfc5;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 0 8px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.tw-shell-nav a:hover,
+.tw-shell-nav a:focus-visible {
+  color: #fff;
+}
+.tw-shell-nav a[aria-current='page'] {
+  /* 기존 SiteHeader(.header-inner nav .active)가 쓰던 것과 같은 조합 —
+     어두운 배경 위 18% 투명 오렌지 + 흰 텍스트라 대비 문제가 없다고 이미
+     확인된 값이다. 새로 만든 색이 아니다. */
+  background: rgba(255, 79, 0, 0.18);
+  border-radius: 8px;
+}
+.tw-shell-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tw-shell-login {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 0 14px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+.tw-shell-login:hover,
+.tw-shell-login:focus-visible {
+  border-color: #fff;
+}
+.tw-shell-menu-button {
+  border: 0;
+  background: transparent;
+  color: #fff;
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.tw-shell-menu-button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* 1100px: src/styles.css의 기존 브레이크포인트(.player-grid 2열→1열 전환 등)와
+   같은 값을 그대로 맞췄다. ZIP 원본의 820px 기준을 쓰지 않았다 — 이유는 완료
+   보고에서 설명한다. */
+@media (min-width: 1101px) {
+  .tw-shell-nav-wrap {
+    /* 데스크톱에서는 TactileWorldHeader.tsx의 isMobile 상태가 false라서 이 요소에
+       hidden 속성 자체가 붙지 않는다 — 그래서 여기서는 [hidden]을 무시하거나
+       덮어쓸 필요가 전혀 없고, 순수하게 레이아웃(위치·방향)만 인라인 형태로
+       바꾼다. */
+    position: static;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    flex: 1;
+  }
+  .tw-shell-nav {
+    flex-direction: row;
+    gap: 8px;
+  }
+  .tw-shell-nav a[aria-current='page'] {
+    color: #fff;
+  }
+}
+
+@media (max-width: 760px) {
+  .tw-shell-header-inner {
+    padding: 0 20px;
+    min-height: 64px;
+  }
+  .tw-shell-login {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+}
+
+/* --- Skip link --- */
+.tw-shell-skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 30; /* 헤더(고정 z-index 없음, 일반 흐름)보다 위, 키보드 안내
+                  dialog(src/styles.css .keys-dialog-backdrop, z-index:50)보다 아래 */
+  background: #c43d00;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0 16px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  border-radius: 0 0 8px 8px;
+}
+.tw-shell-skip-link:focus-visible {
+  top: 0;
+  /* 배경 자체가 #c43d00라 전역 :focus-visible의 outline-color(#c43d00)를 그대로
+     쓰면 같은 색 위에 같은 색 outline이 겹쳐 보이지 않는다. 이 링크에서만
+     흰색으로, 요소 안쪽으로(-4px) 그려 항상 보이게 한다. */
+  outline-color: #fff;
+  outline-offset: -4px;
+}
+
+/* --- Footer --- */
+.tw-shell-footer {
+  max-width: 1532px;
+  margin: auto;
+  padding: 30px 48px 20px;
+  border-top: 1px solid #ece6dc;
+  font-size: 13px;
+}
+.tw-shell-footer-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #201e1c;
+}
+.tw-shell-footer-logo {
+  height: 16px;
+  width: auto;
+  display: block;
+  color: #201e1c;
+}
+.tw-shell-footer-tagline {
+  margin: 10px 0 0;
+  color: #5c574e;
+}
+.tw-shell-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 20px 0;
+}
+.tw-shell-footer-nav a {
+  color: #5c574e;
+  text-decoration: none;
+  font-weight: 600;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.tw-shell-footer-nav a:hover,
+.tw-shell-footer-nav a:focus-visible {
+  color: #c43d00;
+}
+.tw-shell-footer-legal {
+  padding-top: 16px;
+  border-top: 1px solid #ece6dc;
+  color: #746d65;
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .tw-shell-footer {
+    padding: 26px 20px 16px;
+  }
+}
+
+/* --- 전체 화면(수업 집중 모드) 정책 ---
+   PageIntro.tsx의 "수업 전체 화면" 버튼은 document.documentElement.requestFullscreen()을
+   그대로 쓴다 — 이 JS는 전혀 손대지 않았다. 브라우저는 전체 화면 진입 시 그
+   대상 요소(document.documentElement, 즉 <html>)에 자동으로 :fullscreen 의사
+   클래스를 붙여준다. 이를 이용해 순수 CSS만으로 Header·Footer·skip link를
+   숨기고, 사용자가 전체 화면을 종료하면(:fullscreen이 더는 매칭되지 않으면)
+   별도 상태 동기화 없이 자동으로 되돌아오게 한다. display:none으로 완전히
+   레이아웃에서 빼므로 숨긴 자리에 빈 여백이 남지 않는다. PageIntro와 그 안의
+   전체 화면 종료 버튼은 <main> 안에 있어 이 규칙의 영향을 받지 않고 계속
+   보인다. */
+:fullscreen .tw-shell-header,
+:fullscreen .tw-shell-footer,
+:fullscreen .tw-shell-skip-link,
+:-webkit-full-screen .tw-shell-header,
+:-webkit-full-screen .tw-shell-footer,
+:-webkit-full-screen .tw-shell-skip-link {
+  display: none;
+}
