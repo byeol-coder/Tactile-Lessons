@@ -21,7 +21,6 @@ export type TactileWorldService = {
 };
 
 export const TACTILE_WORLD_HOME_URL = 'https://tactileworlds.com/';
-export const TACTILE_WORLD_LOGIN_URL = 'https://tactileworlds.com/#/login';
 
 export const TACTILE_WORLD_SERVICES: TactileWorldService[] = [
   { id: 'browse', label: '둘러보기', href: 'https://tactileworlds.com/#/browse' },
