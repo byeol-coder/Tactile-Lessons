@@ -79,10 +79,13 @@ export function Preview({ pack, page, step, totalSteps, isLastStep, onPrev, onNe
   return (
     <section className={expanded ? 'preview expanded' : 'preview'} aria-label={`${pack.title} ${page.title} 촉각 미리보기`}>
       <div className="preview-head">
-        <strong ref={titleRef} tabIndex={-1}>
+        {/* P5: heading 레벨 스킵 해소 — progress 화면(이 컴포넌트)에는 이전까지 h2가 전혀
+            없어 h1(페이지 제목) 다음이 InfoPanel의 h3로 바로 건너뛰었다. 텍스트·ref·
+            tabIndex·포커스 로직은 그대로 두고 태그만 실제 heading으로 바꾼다. */}
+        <h2 ref={titleRef} tabIndex={-1}>
           {/* 아이콘 통일: 유니코드 "ⓘ" 대신 lucide Info 아이콘 사용 */}
           촉각 학습 미리보기 <span role="img" aria-label="정보"><Info aria-hidden="true" /></span>
-        </strong>
+        </h2>
         <span className="status-dot">● {page.title} · {page.dots}개 핀</span>
       </div>
 
