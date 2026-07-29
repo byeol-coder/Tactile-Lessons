@@ -49,7 +49,9 @@ export function Sidebar({ currentLesson, onSelectLesson, onSampleLesson }: Props
         <Map />
         다른 샘플 보기
       </button>
-      <p className="lesson-count">전체 {packs.length}개 수업 · 현재 <b>{currentLesson.title}</b></p>
+      {/* 정보 중복 정리: 현재 수업 제목은 위 mode-bar에 이미 표시되고, 아래 목록에서도
+          .current로 강조된다. 여기서 세 번째로 반복하지 않고 개수만 안내한다. */}
+      <p className="lesson-count">전체 {packs.length}개 수업</p>
       <div className="guide">
         <strong>하나의 학습 주제를 손끝과 귀로 탐색하며 개념과 구조를 이해해요.</strong>
         <ol>
