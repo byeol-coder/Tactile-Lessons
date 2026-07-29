@@ -1,14 +1,28 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Keyboard, Expand, Minus, Plus, Volume2, VolumeX } from 'lucide-react';
+import type { LessonPack, LessonPage } from '../../data';
 
 const DOT_COLUMNS = 60;
 const DOT_ROWS = 40;
 const DOT_COUNT = DOT_COLUMNS * DOT_ROWS;
 
-function isRaised(index: number) {
-  const col = index % DOT_COLUMNS;
-  const row = Math.floor(index / DOT_COLUMNS);
-  return Math.abs(col - 30) < 4 && Math.abs(row - 20) < 4 && index % 3 === 0;
+function decodeRaisedDots(hex: string) {
+  const raised = new Set<number>();
+  let byteIndex = 0;
+  for (let blockY = 0; blockY < DOT_ROWS / 4; blockY += 1) {
+    for (let blockX = 0; blockX < DOT_COLUMNS / 2; blockX += 1) {
+      const value = Number.parseInt(hex.slice(byteIndex * 2, byteIndex * 2 + 2), 16) || 0;
+      byteIndex += 1;
+      for (let localX = 0; localX < 2; localX += 1) {
+        for (let localY = 0; localY < 4; localY += 1) {
+          if (value & (1 << (localX * 4 + localY))) {
+            raised.add((blockY * 4 + localY) * DOT_COLUMNS + blockX * 2 + localX);
+          }
+        }
+      }
+    }
+  }
+  return raised;
 }
 
 /**
@@ -21,23 +35,24 @@ function isRaised(index: number) {
  * 컨트롤 바를 position:absolute 오버레이로 캔버스 "안"에 고정한다.
  * 이렇게 하면 버튼 묶음의 높이와 무관하게 항상 캔버스 내부에 머무른다.
  */
-export function Preview() {
+export function Preview({ pack, page }: { pack: LessonPack; page: LessonPage }) {
   const [muted, setMuted] = useState(false);
   const [zoom, setZoom] = useState(100);
+  const raisedDots = useMemo(() => decodeRaisedDots(page.hex), [page.hex]);
 
   return (
-    <section className="preview" aria-label="Tactile Lessons 미리보기">
+    <section className="preview" aria-label={`${pack.title} ${page.title} 촉각 미리보기`}>
       <div className="preview-head">
         <strong>
           촉각 학습 미리보기 <span aria-label="정보">ⓘ</span>
         </strong>
-        <span className="status-dot">● 현재 위치: 중앙</span>
+        <span className="status-dot">● {page.title} · {page.dots}개 핀</span>
       </div>
 
       <div className="dot-canvas" style={{ '--zoom': `${zoom / 100}` } as React.CSSProperties}>
         <div className="dot-grid">
           {Array.from({ length: DOT_COUNT }, (_, i) => (
-            <i key={i} className={isRaised(i) ? 'raised' : ''} />
+            <i key={i} className={raisedDots.has(i) ? 'raised' : ''} />
           ))}
         </div>
 

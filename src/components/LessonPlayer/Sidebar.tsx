@@ -1,23 +1,27 @@
 import { useState } from 'react';
 import { Search, Map } from 'lucide-react';
-import { lessons } from '../../data';
+import { packs } from '../../data';
+import type { LessonPack } from '../../data';
 
 type Props = {
-  onSelectLesson: (lesson: string) => void;
+  currentLesson: LessonPack;
+  onSelectLesson: (lesson: LessonPack) => void;
   onSampleLesson: () => void;
 };
 
 // 원본에는 '검색' / '다른 샘플 보기' 버튼과 검색 결과 항목에 onClick이 전혀 연결되어 있지 않아
 // 눌러도 반응하지 않는 '죽은 버튼'이었다. draftQuery(입력 중 값)와 appliedQuery(확정된 검색어)를
 // 분리해 '검색' 버튼이 실제로 검색을 확정하는 동작을 하도록 만들었다.
-export function Sidebar({ onSelectLesson, onSampleLesson }: Props) {
+export function Sidebar({ currentLesson, onSelectLesson, onSampleLesson }: Props) {
   const [draftQuery, setDraftQuery] = useState('');
   const [appliedQuery, setAppliedQuery] = useState('');
 
-  const visibleLessons = lessons.filter((lesson) => lesson.includes(appliedQuery));
+  const visibleLessons = packs.filter((lesson) =>
+    `${lesson.title} ${lesson.subject} ${lesson.grade}`.toLowerCase().includes(appliedQuery.toLowerCase()),
+  );
 
   const handleSearch = () => setAppliedQuery(draftQuery);
-  const handleSelect = (lesson: string) => {
+  const handleSelect = (lesson: LessonPack) => {
     onSelectLesson(lesson);
     setDraftQuery('');
     setAppliedQuery('');
@@ -41,6 +45,7 @@ export function Sidebar({ onSelectLesson, onSampleLesson }: Props) {
         <Map />
         다른 샘플 보기
       </button>
+      <p className="lesson-count">전체 {packs.length}개 수업 · 현재 <b>{currentLesson.title}</b></p>
       <div className="guide">
         <strong>하나의 학습 주제를 손끝과 귀로 탐색하며 개념과 구조를 이해해요.</strong>
         <ol>
@@ -49,16 +54,17 @@ export function Sidebar({ onSelectLesson, onSampleLesson }: Props) {
           <li>닷패드를 연결하면 촉각으로 확인</li>
         </ol>
       </div>
-      {appliedQuery && (
-        <ul className="results">
+      <ul className="results">
           {visibleLessons.map((lesson) => (
-            <li key={lesson}>
-              <button onClick={() => handleSelect(lesson)}>{lesson}</button>
+            <li key={lesson.id}>
+              <button className={lesson.id === currentLesson.id ? 'current' : undefined} onClick={() => handleSelect(lesson)}>
+                <b>{lesson.title}</b>
+                <span>{lesson.subject} · {lesson.pages.length}단계</span>
+              </button>
             </li>
           ))}
           {visibleLessons.length === 0 && <li className="empty">검색 결과가 없습니다.</li>}
-        </ul>
-      )}
+      </ul>
     </aside>
   );
 }

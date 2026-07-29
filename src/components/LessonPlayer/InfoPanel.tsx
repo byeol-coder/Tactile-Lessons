@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Volume2 } from 'lucide-react';
-import type { LessonStep } from '../../data';
+import type { LessonPack } from '../../data';
 
 type Props = {
-  steps: LessonStep[];
+  pack: LessonPack;
   step: number;
   onStepChange: (index: number) => void;
 };
@@ -22,9 +22,9 @@ function Braille({ label }: { label: string }) {
 
 // 원본은 '학습 정보' / 'DotPad' 탭 버튼에 onClick이 없어 항상 두 콘텐츠가 동시에
 // 렌더링됐다(탭처럼 보이지만 전환되지 않음). 실제 상태를 연결해 탭이 콘텐츠를 바꾸도록 수정.
-export function InfoPanel({ steps, step, onStepChange }: Props) {
+export function InfoPanel({ pack, step, onStepChange }: Props) {
   const [tab, setTab] = useState<Tab>('info');
-  const current = steps[step];
+  const current = pack.pages[step];
 
   return (
     <aside className="info-panel">
@@ -41,7 +41,7 @@ export function InfoPanel({ steps, step, onStepChange }: Props) {
         <>
           <section className="steps">
             <small>단계</small>
-            {steps.map((item, i) => (
+            {pack.pages.map((item, i) => (
               <button
                 key={item.title}
                 className={i === step ? 'step active' : 'step'}
@@ -54,7 +54,7 @@ export function InfoPanel({ steps, step, onStepChange }: Props) {
           </section>
           <section className="audio">
             <small>음성 안내</small>
-            <p>{current.description}</p>
+            <p>{current.audio}</p>
             <button>
               <Volume2 />
               설명 듣기
@@ -63,6 +63,10 @@ export function InfoPanel({ steps, step, onStepChange }: Props) {
               <Volume2 />
               전체 개요 듣기
             </button>
+          </section>
+          <section className="lesson-context">
+            <small>수업 목표</small>
+            <p>{pack.objectives[0]}</p>
           </section>
         </>
       ) : (

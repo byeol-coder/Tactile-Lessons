@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { steps, lessons } from '../../data';
+import { packs } from '../../data';
+import type { LessonPack } from '../../data';
 import { Sidebar } from './Sidebar';
 import { Preview } from './Preview';
 import { InfoPanel } from './InfoPanel';
@@ -11,19 +12,19 @@ type Mode = 'lesson' | 'curriculum';
 // 최소한 눌렀을 때 상태가 바뀌고 정직한 "준비 중" 안내가 보이도록 구현했다.
 export function PlayerCard() {
   const [mode, setMode] = useState<Mode>('lesson');
-  const [lessonIndex, setLessonIndex] = useState(0);
+  const [lessonIndex, setLessonIndex] = useState(() => Math.max(0, packs.findIndex((pack) => pack.title === '동물 실루엣 찾기')));
   const [step, setStep] = useState(0);
 
-  const currentLesson = lessons[lessonIndex];
+  const currentLesson = packs[lessonIndex];
 
-  const selectLesson = (lesson: string) => {
-    const index = lessons.indexOf(lesson);
+  const selectLesson = (lesson: LessonPack) => {
+    const index = packs.findIndex((pack) => pack.id === lesson.id);
     if (index >= 0) setLessonIndex(index);
     setStep(0);
   };
 
   const showNextSample = () => {
-    setLessonIndex((i) => (i + 1) % lessons.length);
+    setLessonIndex((i) => (i + 1) % packs.length);
     setStep(0);
   };
 
@@ -41,17 +42,17 @@ export function PlayerCard() {
             학습과정
           </button>
         </div>
-        <strong>생활 › {currentLesson}</strong>
+        <strong>{currentLesson.subject} › {currentLesson.title}</strong>
         <span>
-          · {step + 1}/{steps.length}단계 · 60×40
+          · {step + 1}/{currentLesson.pages.length}단계 · {currentLesson.grid.w}×{currentLesson.grid.h}
         </span>
       </div>
 
       {mode === 'lesson' ? (
         <div className="player-grid">
-          <Sidebar onSelectLesson={selectLesson} onSampleLesson={showNextSample} />
-          <Preview />
-          <InfoPanel steps={steps} step={step} onStepChange={setStep} />
+          <Sidebar currentLesson={currentLesson} onSelectLesson={selectLesson} onSampleLesson={showNextSample} />
+          <Preview pack={currentLesson} page={currentLesson.pages[step]} />
+          <InfoPanel pack={currentLesson} step={step} onStepChange={setStep} />
         </div>
       ) : (
         <div className="curriculum-placeholder">

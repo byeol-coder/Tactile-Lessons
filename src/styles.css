@@ -268,13 +268,32 @@ footer span {
   padding: 0;
   list-style: none;
   margin-top: 10px;
+  max-height: 310px;
+  overflow: auto;
 }
 .results button {
   width: 100%;
   text-align: left;
-  border: 0;
+  border: 1px solid transparent;
+  background: #fff;
+  border-radius: 8px;
+  padding: 9px 8px;
+  display: grid;
+  gap: 3px;
+  color: #201e1c;
+}
+.results button.current {
   background: #fff0ea;
-  padding: 8px;
+  border-color: #ff5a00;
+}
+.results button span,
+.lesson-count {
+  color: #746d65;
+  font-size: 11px;
+}
+.lesson-count {
+  margin: 14px 0 0;
+  line-height: 1.45;
 }
 .results .empty {
   padding: 8px;
@@ -478,6 +497,17 @@ footer span {
 .audio p {
   font-size: 12px;
   color: #5c574e;
+}
+.lesson-context {
+  border-top: 1px solid #ece6dc;
+  margin-top: 12px;
+  padding-top: 10px;
+}
+.lesson-context p {
+  color: #5c574e;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 6px 0 0;
 }
 .audio button {
   width: 100%;
