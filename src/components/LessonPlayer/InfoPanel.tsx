@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Volume2 } from 'lucide-react';
 import type { LessonPack } from '../../data';
 import type { Stage } from './PlayerCard';
+import { getTeacherGuide } from '../../teacherGuides';
 
 type Props = {
   pack: LessonPack;
@@ -28,6 +29,9 @@ export function InfoPanel({ pack, step, onStepChange, stage }: Props) {
   const [tab, setTab] = useState<Tab>('info');
   const [playingTarget, setPlayingTarget] = useState<PlayingTarget>(null);
   const current = pack.pages[step];
+  // packs.ts와 완전히 분리된 teacherGuides.ts에서 pack.id + page.id로만 조회한다.
+  // 없으면 undefined — 이 경우 아래에서 "아직 제공되지 않음" 안내만 보여준다.
+  const guide = getTeacherGuide(pack.id, current.id);
 
   // 수업/단계/화면(stage)이 바뀌면 이전 재생을 멈춘다 — 다른 단계 설명이 겹쳐 들리거나,
   // 시작 전·완료 화면으로 전환된 뒤에도 이전 단계 음성이 계속 흘러나오는 것을 방지한다.
@@ -121,6 +125,68 @@ export function InfoPanel({ pack, step, onStepChange, stage }: Props) {
             <small>상세 설명</small>
             <p>{current.alt}</p>
           </section>
+          {/* 교사용 지도(P4): packs.ts에는 없는, teacherGuides.ts에서 pack.id+page.id로
+              조회한 데이터. 현재 단계와 연결된 하나의 의미 있는 section으로 구성하고,
+              실제 h3 제목을 aria-labelledby로 연결한다(aria-label만으로 대신하지 않음).
+              시각적으로는 기존 <small> 라벨과 같은 스타일을 쓰도록 클래스를 맞췄다.
+              하위 항목(지도 포인트/촉각 탐색 포인트/확인 질문/주의사항)은 데이터가 있을
+              때만 렌더링하고, 빈 제목·빈 박스를 만들지 않는다. */}
+          <section className="teacher-guide" aria-labelledby="teacher-guide-heading">
+            <h3 id="teacher-guide-heading" className="info-panel-heading">
+              교사용 지도
+            </h3>
+            {guide ? (
+              <>
+                {guide.explain && (
+                  <div className="teacher-guide-block">
+                    <p className="teacher-guide-label">지도 포인트</p>
+                    <p>{guide.explain}</p>
+                  </div>
+                )}
+                {guide.tactileFocus && guide.tactileFocus.length > 0 && (
+                  <div className="teacher-guide-block">
+                    <p className="teacher-guide-label">촉각 탐색 포인트</p>
+                    <ul>
+                      {guide.tactileFocus.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {guide.checkQuestions && guide.checkQuestions.length > 0 && (
+                  <div className="teacher-guide-block">
+                    <p className="teacher-guide-label">확인 질문</p>
+                    <ol className="teacher-guide-questions">
+                      {guide.checkQuestions.map((q) => (
+                        <li key={q.question}>
+                          <p>
+                            <span className="qa-label">질문</span>
+                            {q.question}
+                          </p>
+                          <p>
+                            <span className="qa-label">관찰 기준</span>
+                            {q.observationCriteria}
+                          </p>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
+                {guide.caution && guide.caution.length > 0 && (
+                  <div className="teacher-guide-block">
+                    <p className="teacher-guide-label">지도 시 주의사항</p>
+                    <ul>
+                      {guide.caution.map((note) => (
+                        <li key={note}>{note}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </>
+            ) : (
+              <p className="teacher-guide-empty">이 단계에는 아직 교사용 안내가 제공되지 않습니다.</p>
+            )}
+          </section>
           <section className="lesson-context">
             <small>수업 목표</small>
             {/* objectives[0]만 보여주던 것을 목록 전체로 수정 — pack.objectives는
@@ -132,13 +198,6 @@ export function InfoPanel({ pack, step, onStepChange, stage }: Props) {
             </ul>
             <small className="source-label">출처</small>
             <p className="source-text">{pack.source}</p>
-          </section>
-          {/* 확인 질문/지도 포인트: packs.ts 데이터에는 이 항목에 대응하는 필드가 없다.
-              없는 데이터를 임의로 만들어내는 대신, 아직 준비되지 않았다는 사실을 사용자에게
-              정직하게 안내한다(개발자용 문구 "추가 데이터 필요" 대신 사용자용 문구로 표현). */}
-          <section className="check-in">
-            <small>확인 질문</small>
-            <p className="check-in-note">이 수업에는 아직 확인 질문이 제공되지 않습니다.</p>
           </section>
         </>
       ) : (

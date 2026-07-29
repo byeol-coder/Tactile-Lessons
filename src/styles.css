@@ -756,7 +756,7 @@ footer span {
 .audio,
 .detail,
 .dotpad,
-.check-in {
+.teacher-guide {
   border: 1px solid #ece6dc;
   border-radius: 12px;
   padding: 12px;
@@ -770,13 +770,6 @@ footer span {
   text-align: center;
   padding: 24px 12px;
 }
-/* 확인 질문: packs.ts에 대응 필드가 없어 값을 지어내는 대신 정직한 미제공 안내만 둔다. */
-.check-in-note {
-  color: #746d65;
-  font-size: 12px;
-  margin: 6px 0 0;
-  line-height: 1.5;
-}
 .detail p {
   font-size: 12px;
   color: #5c574e;
@@ -786,6 +779,67 @@ footer span {
 .info-panel small {
   color: #746d65;
   font-size: 11px;
+}
+/* P4 교사용 지도: 기존 <small> 라벨과 시각적으로 동일하지만 실제 heading(h3)이다 —
+   InfoPanel의 다른 섹션은 <small> 관례를 그대로 쓰므로 이 규칙으로 겉모습만 맞춘다. */
+.info-panel-heading {
+  color: #746d65;
+  font-size: 11px;
+  font-weight: 400;
+  margin: 0;
+}
+/* 하위 항목(지도 포인트/촉각 탐색 포인트/확인 질문/주의사항) 사이 간격 — 박스 안에서
+   추가로 테두리를 두르지 않고 여백만으로 구분해 박스 중첩을 피한다. */
+.teacher-guide-block {
+  margin-top: 10px;
+}
+.teacher-guide-block:first-of-type {
+  margin-top: 8px;
+}
+.teacher-guide-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #5c574e;
+  margin: 0;
+}
+.teacher-guide-block p,
+.teacher-guide-block ul,
+.teacher-guide-block ol {
+  font-size: 12px;
+  color: #5c574e;
+  line-height: 1.5;
+  margin: 4px 0 0;
+  padding-left: 16px;
+}
+.teacher-guide-block > p {
+  padding-left: 0;
+}
+.teacher-guide-block li {
+  margin: 4px 0;
+}
+.teacher-guide-questions {
+  list-style: decimal;
+}
+.teacher-guide-questions li {
+  margin: 10px 0;
+  padding-left: 2px;
+}
+.teacher-guide-questions li p {
+  padding-left: 0;
+  margin: 3px 0 0;
+}
+.qa-label {
+  display: inline-block;
+  font-weight: 700;
+  color: #201e1c;
+  margin-right: 5px;
+}
+/* 이 단계에 교사용 지도 데이터가 아직 없을 때만 보이는 안내(개발자용 문구 아님) */
+.teacher-guide-empty {
+  color: #746d65;
+  font-size: 12px;
+  margin: 8px 0 0;
+  line-height: 1.5;
 }
 .step {
   display: flex;
@@ -993,7 +1047,7 @@ footer {
   .audio,
   .detail,
   .dotpad,
-  .check-in {
+  .teacher-guide {
     margin-top: 10px;
   }
   .lesson-stage {
