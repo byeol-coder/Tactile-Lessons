@@ -30,7 +30,11 @@ export function Sidebar({ currentLesson, onSelectLesson, onSampleLesson }: Props
   return (
     <aside className="sidebar">
       <label className="search">
-        <Search />
+        {/* 접근성 수정: 라벨이 아이콘(SVG)과 input만 감싸고 있어 접근 가능한 이름이
+            비어 있었다. placeholder는 포커스 시 사라지고 보조 기술마다 취급이 달라
+            라벨 대체가 될 수 없어, 시각적으로 숨긴 실제 라벨 텍스트를 추가했다. */}
+        <span className="sr-only">과목·주제 검색</span>
+        <Search aria-hidden="true" />
         <input
           value={draftQuery}
           onChange={(e) => setDraftQuery(e.target.value)}
