@@ -434,6 +434,118 @@ footer span {
   min-height: 520px;
 }
 
+/* --- 단계 이동 (P3) ---
+   마지막 단계에서는 "다음 단계"를 비활성화하는 대신 "수업 완료"로 문구와 동작을
+   바꾼다(.step-nav-finish) — 갈 수 없는 단계로 잠깐 넘어가는 중간 상태를 만들지
+   않기 위해서다. "이전 단계"는 첫 단계에서 실제로 이동할 곳이 없으므로 네이티브
+   disabled를 그대로 사용해 시각·스크린리더 양쪽에 상태를 전달한다. */
+.step-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+.step-nav-prev,
+.step-nav-next {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #e2dacb;
+  background: #fff;
+  border-radius: 8px;
+  padding: 10px 16px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #24211e;
+}
+.step-nav-prev:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.step-nav-next {
+  border-color: #c43d00;
+  color: #c43d00;
+}
+.step-nav-finish {
+  background: #c43d00;
+  color: #fff;
+}
+.step-nav-count {
+  color: #5c574e;
+  font-size: 12px;
+}
+.step-nav svg {
+  width: 15px;
+}
+
+/* --- 수업 시작 전 / 완료 화면 (P3) ---
+   3열 구조 가운데 열에서 Preview 대신 렌더링된다. 시작 버튼이 화면 아래로 지나치게
+   밀려나지 않도록 각 블록 간격을 좁게 유지한다. */
+.lesson-stage {
+  min-width: 0;
+  background: #f4f0e9;
+  border-radius: 10px;
+  padding: 24px 20px;
+  min-height: 330px;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+.stage-title {
+  font-size: 20px;
+  margin: 0;
+  color: #201e1c;
+}
+.stage-meta {
+  color: #5c574e;
+  font-size: 12px;
+  margin: 6px 0 0;
+}
+.stage-block {
+  margin-top: 14px;
+}
+.stage-block small {
+  color: #746d65;
+  font-size: 11px;
+}
+.stage-block p,
+.stage-block ul {
+  margin: 6px 0 0;
+  padding-left: 0;
+  color: #5c574e;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.stage-block ul {
+  padding-left: 16px;
+}
+.stage-block li {
+  margin: 2px 0;
+}
+.stage-cta {
+  margin-top: 20px;
+  align-self: flex-start;
+  background: #c43d00;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 20px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.stage-actions {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.stage-actions .outline {
+  min-height: 44px;
+}
+
 /* --- 키보드 조작 안내 dialog ---
    원래 '키보드 조작' 버튼은 onClick이 없는 죽은 버튼이었다. 이 수업(pack.keys)에
    이미 있던 조작 안내 데이터를 그대로 보여주는 접근 가능한 dialog로 연결했다. */
@@ -643,11 +755,27 @@ footer span {
 .steps,
 .audio,
 .detail,
-.dotpad {
+.dotpad,
+.check-in {
   border: 1px solid #ece6dc;
   border-radius: 12px;
   padding: 12px;
   margin-top: 10px;
+}
+/* P3: 진행 중이 아닌 화면(수업 시작 전/완료)에서는 단계 목록 대신 안내 문구만
+   보여준다. 새 데이터를 만들지 않고, 지금 볼 수 있는 콘텐츠가 없다는 사실만 전달한다. */
+.info-placeholder {
+  color: #5c574e;
+  font-size: 12px;
+  text-align: center;
+  padding: 24px 12px;
+}
+/* 확인 질문: packs.ts에 대응 필드가 없어 값을 지어내는 대신 정직한 미제공 안내만 둔다. */
+.check-in-note {
+  color: #746d65;
+  font-size: 12px;
+  margin: 6px 0 0;
+  line-height: 1.5;
 }
 .detail p {
   font-size: 12px;
@@ -683,6 +811,9 @@ footer span {
   border: 1px solid #ff5a00;
   border-radius: 8px;
   padding: 8px;
+  /* 색상 외 비색상 구분 보강: 테두리·여백 변화에 더해 글자 굵기도 함께 바꿔
+     색맹/저시력 사용자도 굵기 변화로 현재 단계를 구분할 수 있게 한다. */
+  font-weight: 700;
 }
 .step.active b {
   background: #ff4f00;
@@ -702,6 +833,16 @@ footer span {
   font-size: 12px;
   line-height: 1.5;
   margin: 6px 0 0;
+}
+.lesson-context ul {
+  margin: 6px 0 0;
+  padding-left: 16px;
+  color: #5c574e;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.lesson-context ul li {
+  margin: 2px 0;
 }
 .source-label {
   display: block;
@@ -851,8 +992,30 @@ footer {
   .steps,
   .audio,
   .detail,
-  .dotpad {
+  .dotpad,
+  .check-in {
     margin-top: 10px;
+  }
+  .lesson-stage {
+    min-height: 420px;
+    padding: 20px 16px;
+  }
+  .stage-actions {
+    flex-direction: column;
+  }
+  .stage-actions .outline,
+  .stage-actions .stage-cta {
+    width: 100%;
+    justify-content: center;
+  }
+  .step-nav {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .step-nav-count {
+    order: 3;
+    width: 100%;
+    text-align: center;
   }
   .footer-links {
     grid-template-columns: repeat(2, 1fr);

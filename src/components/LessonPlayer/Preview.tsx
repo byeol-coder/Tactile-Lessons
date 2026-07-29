@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Keyboard, Expand, Minus, Plus, Volume2, VolumeX, X, Info, GripVertical } from 'lucide-react';
+import type { RefObject } from 'react';
+import { Keyboard, Expand, Minus, Plus, Volume2, VolumeX, X, Info, GripVertical, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { LessonPack, LessonPage } from '../../data';
 
 const DOT_COLUMNS = 60;
@@ -25,6 +26,18 @@ function decodeRaisedDots(hex: string) {
   return raised;
 }
 
+type Props = {
+  pack: LessonPack;
+  page: LessonPage;
+  step: number;
+  totalSteps: number;
+  isLastStep: boolean;
+  onPrev: () => void;
+  onNext: () => void;
+  onComplete: () => void;
+  titleRef: RefObject<HTMLHeadingElement | null>;
+};
+
 /**
  * 원본에서는 확대/음소거/키보드 버튼 묶음이 `.preview-actions{margin-top:-34px}`라는
  * 네거티브 마진으로 캔버스 위에 "겹쳐 올리기"를 시도했다. 하지만 버튼 3개가 세로로 쌓인
@@ -35,7 +48,7 @@ function decodeRaisedDots(hex: string) {
  * 컨트롤 바를 position:absolute 오버레이로 캔버스 "안"에 고정한다.
  * 이렇게 하면 버튼 묶음의 높이와 무관하게 항상 캔버스 내부에 머무른다.
  */
-export function Preview({ pack, page }: { pack: LessonPack; page: LessonPage }) {
+export function Preview({ pack, page, step, totalSteps, isLastStep, onPrev, onNext, onComplete, titleRef }: Props) {
   const [muted, setMuted] = useState(false);
   const [zoom, setZoom] = useState(100);
   const [expanded, setExpanded] = useState(false);
@@ -43,6 +56,7 @@ export function Preview({ pack, page }: { pack: LessonPack; page: LessonPage }) 
   const keysButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const raisedDots = useMemo(() => decodeRaisedDots(page.hex), [page.hex]);
+  const isFirstStep = step === 0;
 
   const closeKeys = () => {
     setShowKeys(false);
@@ -65,7 +79,7 @@ export function Preview({ pack, page }: { pack: LessonPack; page: LessonPage }) 
   return (
     <section className={expanded ? 'preview expanded' : 'preview'} aria-label={`${pack.title} ${page.title} 촉각 미리보기`}>
       <div className="preview-head">
-        <strong>
+        <strong ref={titleRef} tabIndex={-1}>
           {/* 아이콘 통일: 유니코드 "ⓘ" 대신 lucide Info 아이콘 사용 */}
           촉각 학습 미리보기 <span role="img" aria-label="정보"><Info aria-hidden="true" /></span>
         </strong>
@@ -130,6 +144,25 @@ export function Preview({ pack, page }: { pack: LessonPack; page: LessonPage }) 
             </button>
           </div>
         </div>
+      </div>
+
+      {/* 단계 이동: 마지막 단계에서는 "다음 단계" 버튼을 비활성화하지 않고 "수업 완료"로
+          문구·동작을 바꾼다 — 존재하지 않는 단계로 잠시 넘어갔다가 완료 처리되는 중간 상태를
+          만들지 않기 위해서다. "이전 단계"는 첫 단계에서 실제로 이동할 곳이 없으므로
+          네이티브 disabled로 상태를 명확히 전달한다(시각+스크린리더 동시 전달). */}
+      <div className="step-nav">
+        <button className="step-nav-prev" onClick={onPrev} disabled={isFirstStep}>
+          <ChevronLeft aria-hidden="true" />
+          이전 단계
+        </button>
+        <span className="step-nav-count">{step + 1}/{totalSteps}단계</span>
+        <button
+          className={isLastStep ? 'step-nav-next step-nav-finish' : 'step-nav-next'}
+          onClick={isLastStep ? onComplete : onNext}
+        >
+          {isLastStep ? '수업 완료' : '다음 단계'}
+          {!isLastStep && <ChevronRight aria-hidden="true" />}
+        </button>
       </div>
 
       {showKeys && (
