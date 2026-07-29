@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { TactileWorldLogo } from './TactileWorldLogo';
-import { TACTILE_WORLD_HOME_URL, TACTILE_WORLD_LOGIN_URL, TACTILE_WORLD_SERVICES } from './tactileWorldServices';
+import { TACTILE_WORLD_HOME_URL, TACTILE_WORLD_SERVICES } from './tactileWorldServices';
 import './shared-shell.css';
 
 // src/styles.css가 이미 쓰는 반응형 기준(.player-grid 2열→1열 전환 등)과 같은 값이다.
@@ -103,9 +103,6 @@ export function TactileWorldHeader() {
         </div>
 
         <div className="tw-shell-actions">
-          <a className="tw-shell-login" href={TACTILE_WORLD_LOGIN_URL}>
-            로그인
-          </a>
           {/* 모바일에서만 렌더링한다 — 데스크톱에는 토글 개념 자체가 없으므로
               CSS로 숨기는 대신 DOM에서 아예 뺀다. */}
           {isMobile && (

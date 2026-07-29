@@ -71,6 +71,13 @@
 .tw-shell-nav a:hover,
 .tw-shell-nav a:focus-visible {
   color: #fff;
+  /* P6-2 QA: hover만으로는 색상 변화 외 단서가 없었다. 레이아웃에 영향을 주지
+     않는 밑줄(text-decoration은 박스 모델에 관여하지 않아 44px 높이·줄 높이가
+     바뀌지 않는다)을 추가한다. focus-visible의 outline은 그대로 유지되고,
+     이 밑줄은 outline을 대체하는 게 아니라 hover 단독 상태를 위해 더한다. */
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
 }
 .tw-shell-nav a[aria-current='page'] {
   /* 기존 SiteHeader(.header-inner nav .active)가 쓰던 것과 같은 조합 —
@@ -84,22 +91,6 @@
   display: flex;
   align-items: center;
   gap: 8px;
-}
-.tw-shell-login {
-  color: #fff;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 14px;
-  padding: 0 14px;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-}
-.tw-shell-login:hover,
-.tw-shell-login:focus-visible {
-  border-color: #fff;
 }
 .tw-shell-menu-button {
   border: 0;
@@ -144,10 +135,6 @@
   .tw-shell-header-inner {
     padding: 0 20px;
     min-height: 64px;
-  }
-  .tw-shell-login {
-    padding: 0 10px;
-    font-size: 13px;
   }
 }
 
@@ -218,6 +205,12 @@
 .tw-shell-footer-nav a:hover,
 .tw-shell-footer-nav a:focus-visible {
   color: #c43d00;
+  /* P6-2 QA: Header와 같은 이유로 hover 단독 상태에 색상 외 단서(밑줄)를 더한다.
+     text-decoration은 박스 모델에 관여하지 않아 44px 높이·줄 높이에는 영향이
+     없다. focus-visible의 outline은 그대로 유지된다. */
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
 }
 .tw-shell-footer-legal {
   padding-top: 16px;
