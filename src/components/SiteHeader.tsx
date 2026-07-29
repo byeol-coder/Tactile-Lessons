@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { BookOpen, Gamepad2, GraduationCap, Library, Map, Globe, Bell, User } from 'lucide-react';
+import { BookOpen, Gamepad2, GraduationCap, Library, Map, Globe, Bell, User, Sparkles } from 'lucide-react';
 
 type NavItem = { label: string; icon: LucideIcon; active?: boolean };
 
@@ -48,7 +48,11 @@ export function SiteHeader() {
           <button aria-label="언어 선택">
             <Globe aria-hidden="true" />
           </button>
-          <button className="pro">✦ Pro</button>
+          {/* 아이콘 통일: 유니코드 "✦" 대신 나머지 UI와 같은 lucide 아이콘 세트로 교체 */}
+          <button className="pro">
+            <Sparkles aria-hidden="true" />
+            Pro
+          </button>
           <button aria-label="알림">
             <Bell aria-hidden="true" />
           </button>
