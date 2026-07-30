@@ -1,4 +1,5 @@
 import type { RefObject } from 'react';
+import { CheckCircle2 } from 'lucide-react';
 import type { LessonPack } from '../../data';
 
 type Variant = 'intro' | 'complete';
@@ -55,11 +56,14 @@ export function LessonStage({ pack, variant, titleRef, onStart, onRestartFromSte
 
   return (
     <section className="lesson-stage" aria-label="수업 완료">
+      {/* 장식 아이콘 — 완료 상태를 시각적으로만 보강한다(진도율·점수 등 새 수치 없음). */}
+      <CheckCircle2 className="stage-complete-icon" aria-hidden="true" />
       <h2 ref={titleRef} tabIndex={-1} className="stage-title">
         수업을 완료했습니다
       </h2>
+      <p className="stage-subtitle">{pack.title}</p>
       <p className="stage-meta">
-        {pack.title} · 총 {pack.pages.length}단계
+        {pack.subject} · 총 {pack.pages.length}단계 · {pack.grid.w}×{pack.grid.h}
       </p>
       <div className="stage-actions">
         <button className="stage-cta" onClick={onRestartFromStep0}>
